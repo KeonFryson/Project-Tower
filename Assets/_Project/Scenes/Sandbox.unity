@@ -119,80 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1001 &788662426
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2109695395510668192, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2daea310223e10243b93bd23e181d685, type: 3}
---- !u!114 &788662427 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3862066398025101521, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-  m_PrefabInstance: {fileID: 788662426}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9727c596d3b52e46868ba4197f3e54a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Gameplay::TowerClimber.Gameplay.PlayerController
---- !u!4 &788662428 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
-  m_PrefabInstance: {fileID: 788662426}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1182919146
+--- !u!1 &175997259
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -200,10 +127,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1182919150}
-  - component: {fileID: 1182919149}
-  - component: {fileID: 1182919148}
-  - component: {fileID: 1182919147}
+  - component: {fileID: 175997263}
+  - component: {fileID: 175997262}
+  - component: {fileID: 175997261}
+  - component: {fileID: 175997260}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -211,36 +138,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1182919147
+--- !u!114 &175997260
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1182919146}
+  m_GameObject: {fileID: 175997259}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3671623c7facd494581f4659385e1bc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Gameplay::TowerClimber.Gameplay.CameraFollow
-  target: {fileID: 788662428}
+  target: {fileID: 1243838136}
   offset: {x: 0, y: 18, z: -11}
   smoothing: 8
---- !u!81 &1182919148
+--- !u!81 &175997261
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1182919146}
+  m_GameObject: {fileID: 175997259}
   m_Enabled: 1
---- !u!20 &1182919149
+--- !u!20 &175997262
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1182919146}
+  m_GameObject: {fileID: 175997259}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 1
@@ -285,13 +212,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &1182919150
+--- !u!4 &175997263
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1182919146}
+  m_GameObject: {fileID: 175997259}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 18, z: -11}
@@ -300,7 +227,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1378113740
+--- !u!1 &623069176
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -308,83 +235,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1378113744}
-  - component: {fileID: 1378113743}
-  - component: {fileID: 1378113742}
-  - component: {fileID: 1378113741}
-  m_Layer: 0
-  m_Name: Systems
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1378113741
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1378113740}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 12468ceee6632f546bd670b50078329a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Gameplay::TowerClimber.Gameplay.DebugOverlay
---- !u!114 &1378113742
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1378113740}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af580d2a009e531429361df08f0ed6b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Gameplay::TowerClimber.Gameplay.RunManager
-  floors: {fileID: 1378113743}
-  player: {fileID: 788662427}
---- !u!114 &1378113743
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1378113740}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9360b54176f68e64d8b1de2852105491, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Gameplay::TowerClimber.Gameplay.FloorManager
-  database: {fileID: 11400000, guid: aac78a8b5eae77649a48c7ed3255502f, type: 2}
-  player: {fileID: 788662427}
---- !u!4 &1378113744
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1378113740}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2139112393
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2139112396}
-  - component: {fileID: 2139112395}
-  - component: {fileID: 2139112394}
+  - component: {fileID: 623069179}
+  - component: {fileID: 623069178}
+  - component: {fileID: 623069177}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -392,13 +245,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2139112394
+--- !u!114 &623069177
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2139112393}
+  m_GameObject: {fileID: 623069176}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
@@ -421,13 +274,13 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!108 &2139112395
+--- !u!108 &623069178
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2139112393}
+  m_GameObject: {fileID: 623069176}
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
@@ -486,13 +339,13 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!4 &2139112396
+--- !u!4 &623069179
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2139112393}
+  m_GameObject: {fileID: 623069176}
   serializedVersion: 2
   m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
   m_LocalPosition: {x: 0, y: 3, z: 0}
@@ -501,11 +354,162 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1 &1113744590
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1113744594}
+  - component: {fileID: 1113744593}
+  - component: {fileID: 1113744592}
+  - component: {fileID: 1113744591}
+  m_Layer: 0
+  m_Name: Systems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1113744591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113744590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12468ceee6632f546bd670b50078329a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::TowerClimber.Gameplay.DebugOverlay
+--- !u!114 &1113744592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113744590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af580d2a009e531429361df08f0ed6b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::TowerClimber.Gameplay.RunManager
+  floors: {fileID: 1113744593}
+  player: {fileID: 1243838135}
+--- !u!114 &1113744593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113744590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9360b54176f68e64d8b1de2852105491, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::TowerClimber.Gameplay.FloorManager
+  database: {fileID: 11400000, guid: aac78a8b5eae77649a48c7ed3255502f, type: 2}
+  player: {fileID: 1243838135}
+  corridorFloor: {fileID: 2100000, guid: 2c30a5c9d8653dd44a20baa68be6e5f8, type: 2}
+  corridorWall: {fileID: 2100000, guid: 33e1a8824dcdcfc4c8c3d9f1a09881bb, type: 2}
+  requireAllCombatRooms: 0
+  shrineHeal: 0.4
+--- !u!4 &1113744594
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113744590}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1243838134
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2109695395510668192, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+--- !u!114 &1243838135 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3862066398025101521, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+  m_PrefabInstance: {fileID: 1243838134}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9727c596d3b52e46868ba4197f3e54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Gameplay::TowerClimber.Gameplay.PlayerController
+--- !u!4 &1243838136 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7779376174892261248, guid: 2daea310223e10243b93bd23e181d685, type: 3}
+  m_PrefabInstance: {fileID: 1243838134}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1182919150}
-  - {fileID: 2139112396}
-  - {fileID: 788662426}
-  - {fileID: 1378113744}
+  - {fileID: 175997263}
+  - {fileID: 623069179}
+  - {fileID: 1243838134}
+  - {fileID: 1113744594}

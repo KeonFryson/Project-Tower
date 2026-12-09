@@ -13,22 +13,24 @@ MonoBehaviour:
   m_Name: GameDatabase
   m_EditorClassIdentifier: Game.Data:TowerClimber.Data:GameDatabase
   enemies:
-  - {fileID: 11400000, guid: 27d0fa00df48828478f0df3097b4e088, type: 2}
-  - {fileID: 11400000, guid: 018a1539bbadf4345a5b2674c90db218, type: 2}
-  - {fileID: 11400000, guid: f34db1f6552d6ea4ca350b5776ca6016, type: 2}
-  - {fileID: 11400000, guid: 1aadb9f2a49710e49be9b73f064c515f, type: 2}
+  - {fileID: 11400000, guid: 714f9d05019459d488cdc075743d02ae, type: 2}
+  - {fileID: 11400000, guid: 2b681aaf1b2bfad4aa6d121bf3a82c1b, type: 2}
+  - {fileID: 11400000, guid: d0c8830cc2bd0ed438cb214287a7a443, type: 2}
+  - {fileID: 11400000, guid: b7e7702e79593d7438477a6df96b1abc, type: 2}
   rooms:
-  - {fileID: 11400000, guid: 9c43ec74c1118d74d8e5fd06d7e00f8f, type: 2}
-  - {fileID: 11400000, guid: 51e32407e3a77df408a11b12a524171d, type: 2}
-  - {fileID: 11400000, guid: 8385f228a215c284db586d07cdeafc1a, type: 2}
-  - {fileID: 11400000, guid: c42e428d88f00bf46910711097aa794e, type: 2}
+  - {fileID: 11400000, guid: b3275248f3a5325498285a0583099c68, type: 2}
+  - {fileID: 11400000, guid: c6eb041cc9b73d847a3bc272ab4f9f1e, type: 2}
+  - {fileID: 11400000, guid: 277975c29fee1b74aa6ff00c1ea5ee8b, type: 2}
+  - {fileID: 11400000, guid: dc0e8f54bf775274f846b1bbbd840d51, type: 2}
   modifiers:
-  - {fileID: 11400000, guid: 44ea1a995d2b90c41adbb7ee5ac71868, type: 2}
-  - {fileID: 11400000, guid: ce7ba72fa8582e24e8de250c0dcf88e2, type: 2}
-  - {fileID: 11400000, guid: 35355038483e6eb479a5b793ad1f55b6, type: 2}
+  - {fileID: 11400000, guid: 735556ff9b47e984091d2b72516c2147, type: 2}
+  - {fileID: 11400000, guid: cc19c812d140e3f48bbc3d82088e23d3, type: 2}
+  - {fileID: 11400000, guid: c215e9bf18266d04aa11940501c24a77, type: 2}
   baseBudget: 4
   perFloorGrowth: 0.8
   perFloorHealthGrowth: 0.04
   perFloorDamageGrowth: 0.03
+  roomBudgetFactor: 0.5
+  cellPitch: 36
   waveTwoTriggerFraction: 0.3
   idleReinforceSeconds: 35

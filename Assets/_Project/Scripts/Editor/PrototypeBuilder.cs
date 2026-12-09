@@ -22,6 +22,8 @@ namespace TowerClimber.EditorTools
             var wallM = Mat("Wall", new Color(0.18f, 0.19f, 0.24f));
             var capM = Mat("DoorCap", new Color(0.6f, 0.25f, 0.2f));
             var stairsM = Mat("Stairs", new Color(0.2f, 0.85f, 0.4f));
+            var shrineM = Mat("Shrine", new Color(0.2f, 0.8f, 0.9f));
+            var chestM = Mat("Chest", new Color(0.95f, 0.75f, 0.15f));
             var playerM = Mat("Player", new Color(0.25f, 0.55f, 1f));
             var noseM = Mat("Nose", Color.white);
 
@@ -31,12 +33,12 @@ namespace TowerClimber.EditorTools
             var champ = MakeEnemy("Champion", 1.7f, Mat("Champion", new Color(0.9f, 0.8f, 0.2f)), EnemyRole.Elite, 8, 3, 260, 15, 3.2f, 2.4f, 1.2f);
             var boss = MakeEnemy("Warden", 2.6f, Mat("Warden", new Color(0.6f, 0.2f, 0.8f)), EnemyRole.Boss, 0, 1, 900, 25, 3f, 3.4f, 1.5f);
 
-            // ---- Rooms ----
-            var all = new[] { FloorType.Combat, FloorType.Loot, FloorType.Elite };
-            var small = MakeRoomDef("Room_Small", 16f, floorM, wallM, capM, stairsM, all);
-            var med = MakeRoomDef("Room_Medium", 24f, floorM, wallM, capM, stairsM, all);
-            var large = MakeRoomDef("Room_Large", 32f, floorM, wallM, capM, stairsM, all);
-            var arena = MakeRoomDef("Room_BossArena", 40f, floorM, wallM, capM, stairsM, new[] { FloorType.Boss });
+            // ---- Rooms (4 door gaps each: N E S W) ----
+            var all = new[] { FloorType.Combat, FloorType.Elite };
+            var small = MakeRoomDef("Room_Small", 16f, floorM, wallM, capM, stairsM, shrineM, chestM, all);
+            var med = MakeRoomDef("Room_Medium", 24f, floorM, wallM, capM, stairsM, shrineM, chestM, all);
+            var large = MakeRoomDef("Room_Large", 32f, floorM, wallM, capM, stairsM, shrineM, chestM, all);
+            var arena = MakeRoomDef("Room_BossArena", 40f, floorM, wallM, capM, stairsM, shrineM, chestM, new[] { FloorType.Boss });
 
             // ---- Modifiers ----
             var swarm = MakeMod("Swarm", 1.6f, 0.6f, 1f, 1f);
@@ -73,6 +75,7 @@ namespace TowerClimber.EditorTools
 
             var sys = new GameObject("Systems");
             var fm = sys.AddComponent<FloorManager>(); fm.database = db; fm.player = pc;
+            fm.corridorFloor = floorM; fm.corridorWall = wallM;
             var rm = sys.AddComponent<RunManager>(); rm.floors = fm; rm.player = pc;
             sys.AddComponent<DebugOverlay>();
 
@@ -99,34 +102,59 @@ namespace TowerClimber.EditorTools
             return Save(def, $"{Root}/Data/Enemy_{name}.asset");
         }
 
-        static RoomDefinition MakeRoomDef(string name, float size, Material floorM, Material wallM, Material capM, Material stairsM, FloorType[] types)
+        static RoomDefinition MakeRoomDef(string name, float size, Material floorM, Material wallM, Material capM,
+            Material stairsM, Material shrineM, Material chestM, FloorType[] types)
         {
             var root = new GameObject(name);
-            float h = size / 2f, wx = h - 0.5f, seg = (size - 4f) / 2f, segZ = 2f + seg / 2f;
+            float h = size / 2f, seg = (size - 4f) / 2f, segOff = 2f + seg / 2f;
+            string[] dn = { "N", "E", "S", "W" };
 
             Prim(PrimitiveType.Cube, "Floor", root.transform, new Vector3(0, -0.5f, 0), new Vector3(size, 1, size), floorM);
-            Prim(PrimitiveType.Cube, "Wall_N", root.transform, new Vector3(0, 1.5f, h - 0.5f), new Vector3(size, 3, 1), wallM);
-            Prim(PrimitiveType.Cube, "Wall_S", root.transform, new Vector3(0, 1.5f, -h + 0.5f), new Vector3(size, 3, 1), wallM);
-            foreach (float sx in new[] { -1f, 1f })
-                foreach (float sz in new[] { -1f, 1f })
-                    Prim(PrimitiveType.Cube, "Wall_Side", root.transform, new Vector3(sx * wx, 1.5f, sz * segZ), new Vector3(1, 3, seg), wallM);
 
-            var west = Prim(PrimitiveType.Cube, "WestCap", root.transform, new Vector3(-wx, 1.5f, 0), new Vector3(1, 3, 4), capM);
-            var east = Prim(PrimitiveType.Cube, "EastCap", root.transform, new Vector3(wx, 1.5f, 0), new Vector3(1, 3, 4), capM);
-            west.SetActive(false); east.SetActive(false);
+            // Four walls, each with a 4m door gap in the middle filled by a toggleable cap.
+            var caps = new GameObject[4];
+            for (int d = 0; d < 4; d++)
+            {
+                var dv = FloorGenerator.DirVec[d];
+                var n = new Vector3(dv.x, 0, dv.y);
+                var t = new Vector3(Mathf.Abs(dv.y), 0, Mathf.Abs(dv.x));   // axis running along the wall
+                bool ns = dv.x == 0;
+                var segScale = ns ? new Vector3(seg, 3, 1) : new Vector3(1, 3, seg);
+                var capScale = ns ? new Vector3(4, 3, 1) : new Vector3(1, 3, 4);
+                var wallPos = n * (h - 0.5f) + Vector3.up * 1.5f;
 
-            var stairs = Prim(PrimitiveType.Cylinder, "Stairs", root.transform, new Vector3(h - 3f, 0.05f, 0), new Vector3(2, 0.05f, 2), stairsM);
+                foreach (float sgn in new[] { -1f, 1f })
+                    Prim(PrimitiveType.Cube, "Wall_" + dn[d], root.transform, wallPos + t * (sgn * segOff), segScale, wallM);
+
+                caps[d] = Prim(PrimitiveType.Cube, "Cap_" + dn[d], root.transform, wallPos, capScale, capM);
+                caps[d].SetActive(false);
+            }
+
+            var stairs = Prim(PrimitiveType.Cylinder, "Stairs", root.transform, new Vector3(0, 0.05f, 0), new Vector3(2, 0.05f, 2), stairsM);
             Object.DestroyImmediate(stairs.GetComponent<Collider>()); stairs.SetActive(false);
 
+            var shrine = Prim(PrimitiveType.Cylinder, "Shrine", root.transform, new Vector3(0, 0.05f, 0), new Vector3(2.5f, 0.05f, 2.5f), shrineM);
+            Object.DestroyImmediate(shrine.GetComponent<Collider>()); shrine.SetActive(false);
+
+            var chest = Prim(PrimitiveType.Cube, "Chest", root.transform, new Vector3(0, 0.5f, 0), new Vector3(1.8f, 1f, 1.2f), chestM);
+            Object.DestroyImmediate(chest.GetComponent<Collider>()); chest.SetActive(false);
+
             var spawnRoot = new GameObject("Markers").transform; spawnRoot.SetParent(root.transform, false);
-            var player = Marker("PlayerSpawn", spawnRoot, new Vector3(-h + 3f, 0, 0));
-            var pts = new[] { new Vector2(.15f, .3f), new Vector2(.15f, -.3f), new Vector2(.3f, 0), new Vector2(.0f, .3f), new Vector2(.0f, -.3f), new Vector2(.3f, .3f), new Vector2(.3f, -.3f), new Vector2(.05f, 0) };
+            var player = Marker("PlayerSpawn", spawnRoot, new Vector3(-h + 3f, 0, 0));   // only used when a room is the whole floor (boss)
+
+            // 8 points on a ring + 1 center point (last). The center is where bosses spawn.
+            var pts = new[]
+            {
+                new Vector2(.3f, .3f), new Vector2(.3f, -.3f), new Vector2(-.3f, .3f), new Vector2(-.3f, -.3f),
+                new Vector2(.3f, 0), new Vector2(-.3f, 0), new Vector2(0, .3f), new Vector2(0, -.3f),
+                new Vector2(0, 0)
+            };
             var spawns = new Transform[pts.Length];
             for (int i = 0; i < pts.Length; i++) spawns[i] = Marker("EnemySpawn_" + i, spawnRoot, new Vector3(pts[i].x * size, 0, pts[i].y * size));
 
             var view = root.AddComponent<RoomView>();
             view.size = size; view.playerSpawn = player; view.enemySpawns = spawns;
-            view.stairs = stairs; view.westCap = west; view.eastCap = east;
+            view.stairs = stairs; view.shrine = shrine; view.chest = chest; view.caps = caps;
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{Root}/Prefabs/{name}.prefab");
             Object.DestroyImmediate(root);
