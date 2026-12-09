@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Room_Medium
+  m_EditorClassIdentifier: Game.Data:TowerClimber.Data:RoomDefinition
+  prefab: {fileID: 1332834795869714473, guid: c61900f6a154f884aae03754d4b7b86e, type: 3}
+  compatibleTypes: 000000000100000002000000
+  minFloor: 1
+  maxFloor: 100
+  weight: 1

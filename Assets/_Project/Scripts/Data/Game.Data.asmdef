@@ -1,0 +1,1 @@
+{ "name": "Game.Data", "rootNamespace": "TowerClimber.Data", "references": ["Game.Core"], "autoReferenced": true }

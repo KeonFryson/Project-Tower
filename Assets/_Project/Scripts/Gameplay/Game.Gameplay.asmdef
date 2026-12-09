@@ -1,0 +1,2 @@
+{ "name": "Game.Gameplay", "rootNamespace": "TowerClimber.Gameplay",
+  "references": ["Game.Core","Game.Data","Unity.AI.Navigation","Unity.InputSystem"], "autoReferenced": true }

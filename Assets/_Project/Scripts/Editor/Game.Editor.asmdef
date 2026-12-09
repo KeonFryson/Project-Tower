@@ -1,0 +1,3 @@
+{ "name": "Game.Editor", "rootNamespace": "TowerClimber.EditorTools",
+  "references": ["Game.Core","Game.Data","Game.Gameplay","Unity.AI.Navigation"],
+  "includePlatforms": ["Editor"], "autoReferenced": true }

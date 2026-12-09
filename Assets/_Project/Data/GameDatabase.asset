@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: Game.Data:TowerClimber.Data:GameDatabase
+  enemies:
+  - {fileID: 11400000, guid: 27d0fa00df48828478f0df3097b4e088, type: 2}
+  - {fileID: 11400000, guid: 018a1539bbadf4345a5b2674c90db218, type: 2}
+  - {fileID: 11400000, guid: f34db1f6552d6ea4ca350b5776ca6016, type: 2}
+  - {fileID: 11400000, guid: 1aadb9f2a49710e49be9b73f064c515f, type: 2}
+  rooms:
+  - {fileID: 11400000, guid: 9c43ec74c1118d74d8e5fd06d7e00f8f, type: 2}
+  - {fileID: 11400000, guid: 51e32407e3a77df408a11b12a524171d, type: 2}
+  - {fileID: 11400000, guid: 8385f228a215c284db586d07cdeafc1a, type: 2}
+  - {fileID: 11400000, guid: c42e428d88f00bf46910711097aa794e, type: 2}
+  modifiers:
+  - {fileID: 11400000, guid: 44ea1a995d2b90c41adbb7ee5ac71868, type: 2}
+  - {fileID: 11400000, guid: ce7ba72fa8582e24e8de250c0dcf88e2, type: 2}
+  - {fileID: 11400000, guid: 35355038483e6eb479a5b793ad1f55b6, type: 2}
+  baseBudget: 4
+  perFloorGrowth: 0.8
+  perFloorHealthGrowth: 0.04
+  perFloorDamageGrowth: 0.03
+  waveTwoTriggerFraction: 0.3
+  idleReinforceSeconds: 35

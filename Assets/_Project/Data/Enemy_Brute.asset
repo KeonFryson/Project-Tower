@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b686ce19dc11def4a8a52264035d5f13, type: 3}
+  m_Name: Enemy_Brute
+  m_EditorClassIdentifier: Game.Data::TowerClimber.Data.EnemyDefinition
+  id: brute
+  prefab: {fileID: 3394396970583789997, guid: 2254f236f1f9b73498a99bfca33f8ac1, type: 3}
+  role: 0
+  threatCost: 3
+  minFloor: 5
+  baseHealth: 90
+  baseDamage: 12
+  moveSpeed: 2.8
+  attackRange: 2.2
+  attackCooldown: 1.4

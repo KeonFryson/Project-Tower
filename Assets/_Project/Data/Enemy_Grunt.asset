@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b686ce19dc11def4a8a52264035d5f13, type: 3}
+  m_Name: Enemy_Grunt
+  m_EditorClassIdentifier: Game.Data::TowerClimber.Data.EnemyDefinition
+  id: grunt
+  prefab: {fileID: 7134180373884937433, guid: aa73f9cfefba97b4aa1442611179bdb5, type: 3}
+  role: 0
+  threatCost: 1
+  minFloor: 1
+  baseHealth: 30
+  baseDamage: 5
+  moveSpeed: 3.5
+  attackRange: 1.8
+  attackCooldown: 1
