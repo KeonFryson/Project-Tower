@@ -81,10 +81,10 @@ namespace TowerClimber.Gameplay
         {
             int target = plan.type == FloorType.Boss ? 1 : zone switch
             {
-                1 => rng.Next(5, 7),    // 5-6
-                2 => rng.Next(6, 9),    // 6-8
-                3 => rng.Next(7, 10),   // 7-9
-                _ => rng.Next(8, 11)    // 8-10
+                1 => rng.Next(10, 16),   // 10-15
+                2 => rng.Next(15, 21),  // 15-20
+                3 => rng.Next(20, 26),  // 20-25
+                _ => rng.Next(25, 31)   // 25-30
             };
 
             var map = new Dictionary<Vector2Int, PlanRoom>();
