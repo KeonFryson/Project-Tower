@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: ca595b61fde52b543933048ca0448893, type: 3}
   m_Name: GameDatabase
-  m_EditorClassIdentifier: Game.Data:TowerClimber.Data:GameDatabase
+  m_EditorClassIdentifier: Game.Data::TowerClimber.Data.GameDatabase
   enemies:
   - {fileID: 11400000, guid: 714f9d05019459d488cdc075743d02ae, type: 2}
   - {fileID: 11400000, guid: 2b681aaf1b2bfad4aa6d121bf3a82c1b, type: 2}

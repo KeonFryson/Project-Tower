@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: aa067922f9e6c1247aebf3192a5c7a00, type: 3}
   m_Name: Room_Medium
-  m_EditorClassIdentifier: Game.Data:TowerClimber.Data:RoomDefinition
+  m_EditorClassIdentifier: Game.Data::TowerClimber.Data.RoomDefinition
   prefab: {fileID: 1332834795869714473, guid: c61900f6a154f884aae03754d4b7b86e, type: 3}
   compatibleTypes: 0000000001000000
   minFloor: 1

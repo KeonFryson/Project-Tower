@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b686ce19dc11def4a8a52264035d5f13, type: 3}
+  m_Script: {fileID: 11500000, guid: 04959de8d5234a841be917eed412552c, type: 3}
   m_Name: Enemy_Brute
   m_EditorClassIdentifier: Game.Data::TowerClimber.Data.EnemyDefinition
   id: brute
