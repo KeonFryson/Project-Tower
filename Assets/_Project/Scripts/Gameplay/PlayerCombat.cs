@@ -14,6 +14,7 @@ namespace TowerClimber.Gameplay
 
         Health health; float nextAttack;
         readonly HashSet<Health> hitSet = new HashSet<Health>();
+        public System.Action OnSwing;
 
         void Awake() { health = GetComponent<Health>(); }
 
@@ -26,7 +27,9 @@ namespace TowerClimber.Gameplay
 
         void Swing()
         {
+            OnSwing?.Invoke();
             hitSet.Clear();
+            
             foreach (var col in Physics.OverlapSphere(transform.position + Vector3.up, range))
             {
                 var h = col.GetComponentInParent<Health>();

@@ -10,7 +10,8 @@ namespace TowerClimber.Gameplay
 
         CharacterController cc; Health health; Camera cam;
         Vector3 dodgeDir; float dodgeEnd, nextDodge, vy;
-
+        public System.Action OnDodge;
+        
         void Awake() { cc = GetComponent<CharacterController>(); health = GetComponent<Health>(); }
         void Start() { cam = Camera.main; }
 
@@ -33,6 +34,7 @@ namespace TowerClimber.Gameplay
                 dodgeDir = dir.sqrMagnitude > 0.01f ? dir.normalized : transform.forward;
                 dodgeEnd = Time.time + dodgeDuration; nextDodge = Time.time + dodgeCooldown;
                 health.invulnerable = true; dodging = true;
+                OnDodge?.Invoke();
             }
             if (!dodging) health.invulnerable = false;
 
